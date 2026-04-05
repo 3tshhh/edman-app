@@ -1,0 +1,358 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'place_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
+
+PlaceModel _$PlaceModelFromJson(Map<String, dynamic> json) {
+  return _PlaceModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PlaceModel {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get type => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  double get lat => throw _privateConstructorUsedError;
+  double get lng => throw _privateConstructorUsedError;
+  String? get imageKey => throw _privateConstructorUsedError;
+  int get proximityThresholdMeters => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PlaceModel to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PlaceModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PlaceModelCopyWith<PlaceModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PlaceModelCopyWith<$Res> {
+  factory $PlaceModelCopyWith(
+    PlaceModel value,
+    $Res Function(PlaceModel) then,
+  ) = _$PlaceModelCopyWithImpl<$Res, PlaceModel>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? type,
+    String? description,
+    double lat,
+    double lng,
+    String? imageKey,
+    int proximityThresholdMeters,
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
+    implements $PlaceModelCopyWith<$Res> {
+  _$PlaceModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PlaceModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? type = freezed,
+    Object? description = freezed,
+    Object? lat = null,
+    Object? lng = null,
+    Object? imageKey = freezed,
+    Object? proximityThresholdMeters = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            lat: null == lat
+                ? _value.lat
+                : lat // ignore: cast_nullable_to_non_nullable
+                      as double,
+            lng: null == lng
+                ? _value.lng
+                : lng // ignore: cast_nullable_to_non_nullable
+                      as double,
+            imageKey: freezed == imageKey
+                ? _value.imageKey
+                : imageKey // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            proximityThresholdMeters: null == proximityThresholdMeters
+                ? _value.proximityThresholdMeters
+                : proximityThresholdMeters // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PlaceModelImplCopyWith<$Res>
+    implements $PlaceModelCopyWith<$Res> {
+  factory _$$PlaceModelImplCopyWith(
+    _$PlaceModelImpl value,
+    $Res Function(_$PlaceModelImpl) then,
+  ) = __$$PlaceModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? type,
+    String? description,
+    double lat,
+    double lng,
+    String? imageKey,
+    int proximityThresholdMeters,
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$PlaceModelImplCopyWithImpl<$Res>
+    extends _$PlaceModelCopyWithImpl<$Res, _$PlaceModelImpl>
+    implements _$$PlaceModelImplCopyWith<$Res> {
+  __$$PlaceModelImplCopyWithImpl(
+    _$PlaceModelImpl _value,
+    $Res Function(_$PlaceModelImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PlaceModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? type = freezed,
+    Object? description = freezed,
+    Object? lat = null,
+    Object? lng = null,
+    Object? imageKey = freezed,
+    Object? proximityThresholdMeters = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$PlaceModelImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lat: null == lat
+            ? _value.lat
+            : lat // ignore: cast_nullable_to_non_nullable
+                  as double,
+        lng: null == lng
+            ? _value.lng
+            : lng // ignore: cast_nullable_to_non_nullable
+                  as double,
+        imageKey: freezed == imageKey
+            ? _value.imageKey
+            : imageKey // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        proximityThresholdMeters: null == proximityThresholdMeters
+            ? _value.proximityThresholdMeters
+            : proximityThresholdMeters // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PlaceModelImpl implements _PlaceModel {
+  const _$PlaceModelImpl({
+    required this.id,
+    required this.name,
+    this.type,
+    this.description,
+    required this.lat,
+    required this.lng,
+    this.imageKey,
+    this.proximityThresholdMeters = 300,
+    this.createdAt,
+  });
+
+  factory _$PlaceModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PlaceModelImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String? type;
+  @override
+  final String? description;
+  @override
+  final double lat;
+  @override
+  final double lng;
+  @override
+  final String? imageKey;
+  @override
+  @JsonKey()
+  final int proximityThresholdMeters;
+  @override
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'PlaceModel(id: $id, name: $name, type: $type, description: $description, lat: $lat, lng: $lng, imageKey: $imageKey, proximityThresholdMeters: $proximityThresholdMeters, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PlaceModelImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.lat, lat) || other.lat == lat) &&
+            (identical(other.lng, lng) || other.lng == lng) &&
+            (identical(other.imageKey, imageKey) ||
+                other.imageKey == imageKey) &&
+            (identical(
+                  other.proximityThresholdMeters,
+                  proximityThresholdMeters,
+                ) ||
+                other.proximityThresholdMeters == proximityThresholdMeters) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    type,
+    description,
+    lat,
+    lng,
+    imageKey,
+    proximityThresholdMeters,
+    createdAt,
+  );
+
+  /// Create a copy of PlaceModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PlaceModelImplCopyWith<_$PlaceModelImpl> get copyWith =>
+      __$$PlaceModelImplCopyWithImpl<_$PlaceModelImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PlaceModelImplToJson(this);
+  }
+}
+
+abstract class _PlaceModel implements PlaceModel {
+  const factory _PlaceModel({
+    required final String id,
+    required final String name,
+    final String? type,
+    final String? description,
+    required final double lat,
+    required final double lng,
+    final String? imageKey,
+    final int proximityThresholdMeters,
+    final DateTime? createdAt,
+  }) = _$PlaceModelImpl;
+
+  factory _PlaceModel.fromJson(Map<String, dynamic> json) =
+      _$PlaceModelImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String? get type;
+  @override
+  String? get description;
+  @override
+  double get lat;
+  @override
+  double get lng;
+  @override
+  String? get imageKey;
+  @override
+  int get proximityThresholdMeters;
+  @override
+  DateTime? get createdAt;
+
+  /// Create a copy of PlaceModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PlaceModelImplCopyWith<_$PlaceModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

@@ -1,0 +1,87 @@
+name: edman_project
+description: "an app for volunteering in the drug abuse awareness movement in egypt"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State & Navigation
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  hooks_riverpod: ^2.5.1
+  flutter_hooks: ^0.20.5
+  go_router: ^13.2.0
+
+  # Networking
+  dio: ^5.4.3
+  socket_io_client: ^2.0.3+1
+
+  # Storage
+  flutter_secure_storage: ^9.0.0
+  shared_preferences: ^2.2.3
+
+  # Firebase (disabled — not configured)
+  # firebase_core: ^2.30.1
+  # firebase_messaging: ^14.9.1
+
+  # Maps & Location (disabled — not configured)
+  # google_maps_flutter: ^2.6.0
+  # geolocator: ^11.0.0
+  permission_handler: ^11.3.1
+
+  # Camera & Media (disabled — not configured)
+  # camera: ^0.10.5+9
+  image_picker: ^1.1.2
+
+  # Background (disabled — not configured)
+  # flutter_background_service: ^5.0.5
+  # flutter_local_notifications: ^17.1.2
+
+  # UI
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  lottie: ^3.1.0
+  url_launcher: ^6.2.6
+  share_plus: ^9.0.0
+  pinput: ^5.0.0
+  dropdown_button2: ^2.3.9
+  timeago: ^3.6.1
+
+  # Utilities
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.3.11
+  freezed: ^2.4.7
+  json_serializable: ^6.8.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # assets:
+  #   - assets/images/
+  #   - assets/lottie/
+
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700
+  #   - family: IBMPlexMono
+  #     fonts:
+  #       - asset: assets/fonts/IBMPlexMono-Bold.ttf
+  #         weight: 700
