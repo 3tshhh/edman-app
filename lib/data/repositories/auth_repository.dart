@@ -33,6 +33,15 @@ class AuthRepository {
     await _client.post(ApiConstants.logout);
   }
 
+  /// Send OTP for changing phone number (authenticated).
+  Future<Map<String, dynamic>> sendChangePhoneOtp(String newPhone) async {
+    final response = await _client.post(
+      ApiConstants.sendOtp,
+      data: {'phone': newPhone, 'purpose': 'change_phone'},
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
   Future<Map<String, dynamic>> resendOtp(String otpSessionToken) async {
     final response = await _client.post(
       ApiConstants.resendOtp,

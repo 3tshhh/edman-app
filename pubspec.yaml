@@ -1,4 +1,4 @@
-name: edman_project
+name: efadaa
 description: "an app for volunteering in the drug abuse awareness movement in egypt"
 publish_to: 'none'
 version: 1.0.0+1
@@ -31,9 +31,10 @@ dependencies:
   # firebase_core: ^2.30.1
   # firebase_messaging: ^14.9.1
 
-  # Maps & Location (disabled — not configured)
-  # google_maps_flutter: ^2.6.0
-  # geolocator: ^11.0.0
+  # Maps & Location
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.1
+  geolocator: ^11.0.0
   permission_handler: ^11.3.1
 
   # Camera & Media (disabled — not configured)

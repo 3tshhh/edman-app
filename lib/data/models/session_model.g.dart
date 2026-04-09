@@ -11,9 +11,10 @@ _$SessionModelImpl _$$SessionModelImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       volunteerId: json['volunteerId'] as String?,
       taskId: json['taskId'] as String?,
-      task: json['task'] == null
+      task: (json['campaign'] ?? json['task']) == null
           ? null
-          : TaskModel.fromJson(json['task'] as Map<String, dynamic>),
+          : TaskModel.fromJson(
+              (json['campaign'] ?? json['task']) as Map<String, dynamic>),
       status: json['status'] as String,
       enrolledAt: json['enrolledAt'] == null
           ? null

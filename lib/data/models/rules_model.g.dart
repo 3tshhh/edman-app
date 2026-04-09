@@ -10,7 +10,7 @@ _$RulesModelImpl _$$RulesModelImplFromJson(Map<String, dynamic> json) =>
     _$RulesModelImpl(
       id: json['id'] as String,
       content: json['content'] as String,
-      version: json['version'] as String,
+      version: json['version'].toString(),
       updatedAt: json['updatedAt'] == null
           ? null
           : DateTime.parse(json['updatedAt'] as String),

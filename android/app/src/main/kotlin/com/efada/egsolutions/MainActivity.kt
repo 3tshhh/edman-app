@@ -1,4 +1,4 @@
-package com.edman.edman_project
+package com.efada.egsolutions
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "118122295059",
+    "project_id": "edman-f0f83",
+    "storage_bucket": "edman-f0f83.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118122295059:android:61acb8bca3325f76e2b4e6",
+        "android_client_info": {
+          "package_name": "com.edman.edman_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXKuYOScnzEiSMnaxaMeweVvO-_2cuQWc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118122295059:android:7f36bb99954e1a1fe2b4e6",
+        "android_client_info": {
+          "package_name": "com.hokoma.edman"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXKuYOScnzEiSMnaxaMeweVvO-_2cuQWc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

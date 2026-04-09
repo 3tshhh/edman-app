@@ -93,7 +93,11 @@ class AppStrings {
   static const String myPerformance = 'أدائي';
   static const String myHistory = 'سجلي';
   static const String rules = 'القوانين';
+  static const String termsAndConditions = 'الشروط والأحكام';
   static const String leaderboard = 'الترتيب';
+  static const String changePhone = 'تغيير رقم الهاتف';
+  static const String about = 'حول';
+  static const String hotline = 'رقم الخط الساخن';
   static const String logout = 'تسجيل الخروج';
   static const String confirmRules = 'أقر بقراءة القوانين والموافقة عليها';
   static const String lastUpdate = 'آخر تحديث:';

@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/router/app_router.dart';
+import '../../providers/location_socket_provider.dart';
 
-class AppBottomNavBar extends StatefulWidget {
+class AppBottomNavBar extends ConsumerStatefulWidget {
   final Widget child;
 
   const AppBottomNavBar({super.key, required this.child});
 
   @override
-  State<AppBottomNavBar> createState() => _AppBottomNavBarState();
+  ConsumerState<AppBottomNavBar> createState() => _AppBottomNavBarState();
 }
 
-class _AppBottomNavBarState extends State<AppBottomNavBar> {
+class _AppBottomNavBarState extends ConsumerState<AppBottomNavBar> {
   int _currentIndex = 0;
 
   static const _tabs = [kHome, kTasks, kMap, kChat, kProfile];
@@ -23,6 +25,10 @@ class _AppBottomNavBarState extends State<AppBottomNavBar> {
     final location = GoRouterState.of(context).uri.toString();
     _currentIndex = _tabs.indexWhere((t) => location.startsWith(t));
     if (_currentIndex < 0) _currentIndex = 0;
+
+    // Keep the location socket provider alive across all tabs.
+    // It will auto-connect/disconnect based on active session state.
+    ref.watch(locationSocketProvider);
 
     return Scaffold(
       body: widget.child,

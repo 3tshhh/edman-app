@@ -14,6 +14,7 @@ import '../../presentation/pages/home/home_page.dart';
 import '../../presentation/pages/home/announcement_detail_page.dart';
 import '../../presentation/pages/tasks/tasks_tab_page.dart';
 import '../../presentation/pages/tasks/task_detail_page.dart';
+import '../../presentation/pages/tasks/task_rules_page.dart';
 import '../../presentation/pages/tasks/active_session_page.dart';
 import '../../presentation/pages/tasks/feedback_page.dart';
 import '../../presentation/pages/map/map_page.dart';
@@ -24,6 +25,9 @@ import '../../presentation/pages/profile/history_page.dart';
 import '../../presentation/pages/profile/session_detail_page.dart';
 import '../../presentation/pages/profile/rules_page.dart';
 import '../../presentation/pages/profile/leaderboard_page.dart';
+import '../../presentation/pages/profile/change_phone_page.dart';
+import '../../presentation/pages/profile/about_page.dart';
+import '../../presentation/pages/profile/settings_page.dart';
 import '../../presentation/common/app_bottom_nav_bar.dart';
 
 // Route constants
@@ -39,8 +43,9 @@ const String kHome = '/home';
 const String kAnnouncement = '/home/announcement/:id';
 const String kTasks = '/tasks';
 const String kTaskDetail = '/tasks/:id';
+const String kTaskRules = '/tasks/:id/rules';
 const String kActive = '/tasks/active';
-const String kFeedback = '/tasks/feedback';
+const String kFeedback = '/feedback';
 const String kMap = '/map';
 const String kChat = '/chat';
 const String kProfile = '/profile';
@@ -49,6 +54,9 @@ const String kHistory = '/profile/history';
 const String kSessionDetail = '/profile/history/:sessionId';
 const String kRules = '/profile/rules';
 const String kLeaderboard = '/profile/leaderboard';
+const String kSettings = '/profile/settings';
+const String kChangePhone = '/profile/change-phone';
+const String kAbout = '/profile/about';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -84,8 +92,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: kRejected, builder: (_, __) => const RejectedPage()),
       GoRoute(path: kBanned, builder: (_, __) => const BannedPage()),
 
-      // Feedback (full screen, no nav bar, no back)
-      GoRoute(path: kFeedback, builder: (_, __) => const FeedbackPage()),
+      // Feedback (full screen, no nav bar)
+      GoRoute(
+        path: kFeedback,
+        builder: (_, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return FeedbackPage(
+            sessionId: extra['sessionId'] as String? ?? '',
+          );
+        },
+      ),
 
       // Main app with bottom nav bar
       ShellRoute(
@@ -109,14 +125,22 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, __) => const TasksTabPage(),
             routes: [
               GoRoute(
+                path: 'active',
+                builder: (_, __) => const ActiveSessionPage(),
+              ),
+              GoRoute(
                 path: ':id',
                 builder: (_, state) => TaskDetailPage(
                   id: state.pathParameters['id']!,
                 ),
-              ),
-              GoRoute(
-                path: 'active',
-                builder: (_, __) => const ActiveSessionPage(),
+                routes: [
+                  GoRoute(
+                    path: 'rules',
+                    builder: (_, state) => TaskRulesPage(
+                      campaignId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -126,6 +150,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: kProfile,
             builder: (_, __) => const ProfilePage(),
             routes: [
+              GoRoute(
+                path: 'settings',
+                builder: (_, __) => const SettingsPage(),
+              ),
               GoRoute(
                 path: 'performance',
                 builder: (_, __) => const PerformancePage(),
@@ -152,6 +180,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'leaderboard',
                 builder: (_, __) => const LeaderboardPage(),
+              ),
+              GoRoute(
+                path: 'change-phone',
+                builder: (_, __) => const ChangePhonePage(),
+              ),
+              GoRoute(
+                path: 'about',
+                builder: (_, __) => const AboutPage(),
               ),
             ],
           ),

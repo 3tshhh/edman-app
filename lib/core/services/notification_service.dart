@@ -15,3 +15,4 @@ class NotificationService {
     // TODO: Re-enable when flutter_local_notifications is configured
   }
 }
+

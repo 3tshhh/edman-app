@@ -87,109 +87,116 @@ class OtpPage extends HookConsumerWidget {
                   top: Radius.circular(32),
                 ),
               ),
-              child: Column(
-                children: [
-                  // Scrollable content area
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 32, 24, 0),
-                    child: Column(
-                      children: [
-                        // Title
-                        Text(
-                          'الرقم السري المتغير',
-                          style: AppTextStyles.displayMedium.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-
-                        // Subtitle with phone
-                        Text(
-                          'برجاء إدخال رمز التحقق المرسل إلي  $displayPhone',
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            color: AppColors.textSecond,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 28),
-
-                        // OTP input
-                        OtpInputRow(
-                          controller: otpController,
-                          length: 4,
-                        ),
-
-                        // Error text
-                        if (errorText.value != null) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            errorText.value!,
-                            style: AppTextStyles.caption.copyWith(
-                              color: AppColors.redCTA,
-                            ),
-                          ),
-                        ],
-
-                        // Loading indicator
-                        if (isLoading.value) ...[
-                          const SizedBox(height: 16),
-                          const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                              color: AppColors.brand,
-                            ),
-                          ),
-                        ],
-
-                        const SizedBox(height: 20),
-
-                        // Resend link
-                        GestureDetector(
-                          onTap: isResending.value
-                              ? null
-                              : () => _resendOtp(
-                                    ref: ref,
-                                    isResending: isResending,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints:
+                          BoxConstraints(minHeight: constraints.maxHeight),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding:
+                                  const EdgeInsets.fromLTRB(24, 32, 24, 0),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    'الرقم السري المتغير',
+                                    style:
+                                        AppTextStyles.displayMedium.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    textAlign: TextAlign.center,
                                   ),
-                          child: Text(
-                            isResending.value
-                                ? 'جاري الإرسال...'
-                                : 'إعادة إرسال الرمز؟',
-                            style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.statusWait,
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    'برجاء إدخال رمز التحقق المرسل إلي  $displayPhone',
+                                    style:
+                                        AppTextStyles.bodyMedium.copyWith(
+                                      color: AppColors.textSecond,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  const SizedBox(height: 28),
+                                  OtpInputRow(
+                                    controller: otpController,
+                                    length: 4,
+                                  ),
+                                  if (errorText.value != null) ...[
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      errorText.value!,
+                                      style:
+                                          AppTextStyles.caption.copyWith(
+                                        color: AppColors.redCTA,
+                                      ),
+                                    ),
+                                  ],
+                                  if (isLoading.value) ...[
+                                    const SizedBox(height: 16),
+                                    const SizedBox(
+                                      width: 24,
+                                      height: 24,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: AppColors.brand,
+                                      ),
+                                    ),
+                                  ],
+                                  const SizedBox(height: 20),
+                                  GestureDetector(
+                                    onTap: isResending.value
+                                        ? null
+                                        : () => _resendOtp(
+                                              ref: ref,
+                                              isResending: isResending,
+                                            ),
+                                    child: Text(
+                                      isResending.value
+                                          ? 'جاري الإرسال...'
+                                          : 'إعادة إرسال الرمز؟',
+                                      style:
+                                          AppTextStyles.bodyMedium.copyWith(
+                                        color: AppColors.statusWait,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
+                            const Spacer(),
+                            _NumberPad(
+                              onDigit: (digit) {
+                                if (otpController.text.length < 4) {
+                                  otpController.text += digit;
+                                  otpController.selection =
+                                      TextSelection.fromPosition(
+                                    TextPosition(
+                                        offset: otpController.text.length),
+                                  );
+                                }
+                              },
+                              onDelete: () {
+                                if (otpController.text.isNotEmpty) {
+                                  otpController.text =
+                                      otpController.text.substring(
+                                          0,
+                                          otpController.text.length - 1);
+                                  otpController.selection =
+                                      TextSelection.fromPosition(
+                                    TextPosition(
+                                        offset: otpController.text.length),
+                                  );
+                                }
+                              },
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-
-                  const Spacer(),
-
-                  // Custom number pad
-                  _NumberPad(
-                    onDigit: (digit) {
-                      if (otpController.text.length < 4) {
-                        otpController.text += digit;
-                        otpController.selection = TextSelection.fromPosition(
-                          TextPosition(offset: otpController.text.length),
-                        );
-                      }
-                    },
-                    onDelete: () {
-                      if (otpController.text.isNotEmpty) {
-                        otpController.text = otpController.text
-                            .substring(0, otpController.text.length - 1);
-                        otpController.selection = TextSelection.fromPosition(
-                          TextPosition(offset: otpController.text.length),
-                        );
-                      }
-                    },
-                  ),
-                ],
+                  );
+                },
               ),
             ),
           ),
@@ -303,15 +310,18 @@ class _NumberPad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(32, 8, 32, 24),
-      child: Column(
-        children: [
-          _buildRow(['1', '2', '3']),
-          _buildRow(['4', '5', '6']),
-          _buildRow(['7', '8', '9']),
-          _buildLastRow(),
-        ],
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(32, 8, 32, 24),
+        child: Column(
+          children: [
+            _buildRow(['1', '2', '3']),
+            _buildRow(['4', '5', '6']),
+            _buildRow(['7', '8', '9']),
+            _buildLastRow(),
+          ],
+        ),
       ),
     );
   }

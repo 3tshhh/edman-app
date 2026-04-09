@@ -87,20 +87,15 @@ enum LeaderboardSortBy {
 }
 
 enum Governorate {
-  cairo('القاهرة'),
-  giza('الجيزة'),
-  alexandria('الإسكندرية');
+  giza('الجيزة');
 
   final String label;
   const Governorate(this.label);
 }
 
 enum Area {
-  haram('الهرم', Governorate.giza),
   faisal('فيصل', Governorate.giza),
-  dokki('الدقي', Governorate.giza),
-  mohandessin('المهندسين', Governorate.giza),
-  agouza('العجوزة', Governorate.giza);
+  haram('الهرم', Governorate.giza);
 
   final String label;
   final Governorate governorate;

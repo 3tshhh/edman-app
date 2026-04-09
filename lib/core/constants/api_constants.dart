@@ -2,7 +2,7 @@ class ApiConstants {
   ApiConstants._();
 
   // TODO: Replace with actual base URL
-  static const String baseUrl = 'http://edman.home.lab';
+  static const String baseUrl = 'http://192.168.1.4:3000';
   static const String apiPrefix = '/api';
 
   // Auth
@@ -10,6 +10,7 @@ class ApiConstants {
   static const String verifyOtp = '$apiPrefix/auth/verify-otp';
   static const String logout = '$apiPrefix/auth/logout';
   static const String refreshToken = '$apiPrefix/auth/refresh-token';
+  static const String sendOtp = '$apiPrefix/auth/send-otp';
   static const String resendOtp = '$apiPrefix/auth/resend-otp';
   static const String checkToken = '$apiPrefix/auth/check-token';
 
@@ -22,10 +23,10 @@ class ApiConstants {
   // Uploads
   static const String presign = '$apiPrefix/uploads/presign';
 
-  // Tasks
-  static const String tasksMine = '$apiPrefix/tasks/mine';
-  static String taskById(String id) => '$apiPrefix/tasks/$id';
-  static String enrollTask(String id) => '$apiPrefix/tasks/$id/enroll';
+  // Campaigns (tasks)
+  static const String tasksMine = '$apiPrefix/campaigns/mine';
+  static String taskById(String id) => '$apiPrefix/campaigns/$id';
+  static String enrollTask(String id) => '$apiPrefix/campaigns/$id/enroll';
 
   // Sessions
   static const String activeSession = '$apiPrefix/sessions/active';

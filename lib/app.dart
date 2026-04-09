@@ -6,8 +6,8 @@ import 'core/constants/app_colors.dart';
 import 'core/constants/app_strings.dart';
 import 'core/router/app_router.dart';
 
-class EdmanApp extends ConsumerWidget {
-  const EdmanApp({super.key});
+class EfadaaApp extends ConsumerWidget {
+  const EfadaaApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

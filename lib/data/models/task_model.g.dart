@@ -6,6 +6,15 @@ part of 'task_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+/// Parses a time that may be "HH:MM:SS" or a full ISO-8601 string.
+/// Combines with [dateStr] ("yyyy-MM-dd") when the time has no date component.
+DateTime _parseTaskTime(String dateStr, String timeStr) {
+  if (timeStr.contains('T') || timeStr.contains('Z')) {
+    return DateTime.parse(timeStr);
+  }
+  return DateTime.parse('${dateStr}T$timeStr');
+}
+
 _$TaskModelImpl _$$TaskModelImplFromJson(Map<String, dynamic> json) =>
     _$TaskModelImpl(
       id: json['id'] as String,
@@ -16,8 +25,10 @@ _$TaskModelImpl _$$TaskModelImplFromJson(Map<String, dynamic> json) =>
           ? null
           : PlaceModel.fromJson(json['place'] as Map<String, dynamic>),
       scheduledDate: DateTime.parse(json['scheduledDate'] as String),
-      startTime: DateTime.parse(json['startTime'] as String),
-      endTime: DateTime.parse(json['endTime'] as String),
+      startTime: _parseTaskTime(
+          json['scheduledDate'] as String, json['startTime'] as String),
+      endTime: _parseTaskTime(
+          json['scheduledDate'] as String, json['endTime'] as String),
       status: json['status'] as String,
       maxVolunteers: (json['maxVolunteers'] as num?)?.toInt(),
       enrolledCount: (json['enrolledCount'] as num?)?.toInt(),

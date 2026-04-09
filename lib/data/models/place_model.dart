@@ -13,6 +13,8 @@ class PlaceModel with _$PlaceModel {
     required double lat,
     required double lng,
     String? imageKey,
+    String? address,
+    String? addressLink,
     @Default(300) int proximityThresholdMeters,
     DateTime? createdAt,
   }) = _PlaceModel;

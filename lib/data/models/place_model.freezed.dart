@@ -28,6 +28,8 @@ mixin _$PlaceModel {
   double get lat => throw _privateConstructorUsedError;
   double get lng => throw _privateConstructorUsedError;
   String? get imageKey => throw _privateConstructorUsedError;
+  String? get address => throw _privateConstructorUsedError;
+  String? get addressLink => throw _privateConstructorUsedError;
   int get proximityThresholdMeters => throw _privateConstructorUsedError;
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
@@ -56,6 +58,8 @@ abstract class $PlaceModelCopyWith<$Res> {
     double lat,
     double lng,
     String? imageKey,
+    String? address,
+    String? addressLink,
     int proximityThresholdMeters,
     DateTime? createdAt,
   });
@@ -83,6 +87,8 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
     Object? lat = null,
     Object? lng = null,
     Object? imageKey = freezed,
+    Object? address = freezed,
+    Object? addressLink = freezed,
     Object? proximityThresholdMeters = null,
     Object? createdAt = freezed,
   }) {
@@ -116,6 +122,14 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
                 ? _value.imageKey
                 : imageKey // ignore: cast_nullable_to_non_nullable
                       as String?,
+            address: freezed == address
+                ? _value.address
+                : address // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            addressLink: freezed == addressLink
+                ? _value.addressLink
+                : addressLink // ignore: cast_nullable_to_non_nullable
+                      as String?,
             proximityThresholdMeters: null == proximityThresholdMeters
                 ? _value.proximityThresholdMeters
                 : proximityThresholdMeters // ignore: cast_nullable_to_non_nullable
@@ -147,6 +161,8 @@ abstract class _$$PlaceModelImplCopyWith<$Res>
     double lat,
     double lng,
     String? imageKey,
+    String? address,
+    String? addressLink,
     int proximityThresholdMeters,
     DateTime? createdAt,
   });
@@ -173,6 +189,8 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
     Object? lat = null,
     Object? lng = null,
     Object? imageKey = freezed,
+    Object? address = freezed,
+    Object? addressLink = freezed,
     Object? proximityThresholdMeters = null,
     Object? createdAt = freezed,
   }) {
@@ -206,6 +224,14 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
             ? _value.imageKey
             : imageKey // ignore: cast_nullable_to_non_nullable
                   as String?,
+        address: freezed == address
+            ? _value.address
+            : address // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        addressLink: freezed == addressLink
+            ? _value.addressLink
+            : addressLink // ignore: cast_nullable_to_non_nullable
+                  as String?,
         proximityThresholdMeters: null == proximityThresholdMeters
             ? _value.proximityThresholdMeters
             : proximityThresholdMeters // ignore: cast_nullable_to_non_nullable
@@ -230,6 +256,8 @@ class _$PlaceModelImpl implements _PlaceModel {
     required this.lat,
     required this.lng,
     this.imageKey,
+    this.address,
+    this.addressLink,
     this.proximityThresholdMeters = 300,
     this.createdAt,
   });
@@ -252,6 +280,10 @@ class _$PlaceModelImpl implements _PlaceModel {
   @override
   final String? imageKey;
   @override
+  final String? address;
+  @override
+  final String? addressLink;
+  @override
   @JsonKey()
   final int proximityThresholdMeters;
   @override
@@ -259,7 +291,7 @@ class _$PlaceModelImpl implements _PlaceModel {
 
   @override
   String toString() {
-    return 'PlaceModel(id: $id, name: $name, type: $type, description: $description, lat: $lat, lng: $lng, imageKey: $imageKey, proximityThresholdMeters: $proximityThresholdMeters, createdAt: $createdAt)';
+    return 'PlaceModel(id: $id, name: $name, type: $type, description: $description, lat: $lat, lng: $lng, imageKey: $imageKey, address: $address, addressLink: $addressLink, proximityThresholdMeters: $proximityThresholdMeters, createdAt: $createdAt)';
   }
 
   @override
@@ -276,6 +308,9 @@ class _$PlaceModelImpl implements _PlaceModel {
             (identical(other.lng, lng) || other.lng == lng) &&
             (identical(other.imageKey, imageKey) ||
                 other.imageKey == imageKey) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.addressLink, addressLink) ||
+                other.addressLink == addressLink) &&
             (identical(
                   other.proximityThresholdMeters,
                   proximityThresholdMeters,
@@ -296,6 +331,8 @@ class _$PlaceModelImpl implements _PlaceModel {
     lat,
     lng,
     imageKey,
+    address,
+    addressLink,
     proximityThresholdMeters,
     createdAt,
   );
@@ -323,6 +360,8 @@ abstract class _PlaceModel implements PlaceModel {
     required final double lat,
     required final double lng,
     final String? imageKey,
+    final String? address,
+    final String? addressLink,
     final int proximityThresholdMeters,
     final DateTime? createdAt,
   }) = _$PlaceModelImpl;
@@ -344,6 +383,10 @@ abstract class _PlaceModel implements PlaceModel {
   double get lng;
   @override
   String? get imageKey;
+  @override
+  String? get address;
+  @override
+  String? get addressLink;
   @override
   int get proximityThresholdMeters;
   @override

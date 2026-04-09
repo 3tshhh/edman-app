@@ -21,7 +21,11 @@ _$VolunteerModelImpl _$$VolunteerModelImplFromJson(Map<String, dynamic> json) =>
       applicationStatus: json['applicationStatus'] as String?,
       rejectionReason: json['rejectionReason'] as String?,
       totalHours: (json['totalVolunteeringHours'] as num?)?.toDouble() ?? 0,
-      totalCompletedTasks: (json['totalCompletedTasks'] as num?)?.toInt() ?? 0,
+      totalCompletedTasks:
+          ((json['totalCompletedCampaigns'] ?? json['totalCompletedTasks'])
+                      as num?)
+                  ?.toInt() ??
+              0,
       totalVisitedPlaces: (json['totalVisitedPlaces'] as num?)?.toInt() ?? 0,
       rulesConfirmedVersion: (json['rulesConfirmedVersion'] as num?)?.toInt(),
       appliedAt: json['appliedAt'] == null
